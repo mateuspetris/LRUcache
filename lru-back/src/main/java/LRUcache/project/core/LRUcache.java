@@ -21,8 +21,8 @@ public class LRUcache {
         this.head = new Node("HEAD", "");
         this.tail = new Node("TAIL", "");
 
-        head.next = tail;
-        tail.prev = head;
+        head.setNext(tail);
+        tail.setPrev(head);
     }
 
     // metodo de pegar o valor de um nó
@@ -32,7 +32,7 @@ public class LRUcache {
         }
         Node node = map.get(key);
         moveToFront(node);
-        return node.value;
+        return node.getValue();
     }
 
     // metodo de colocar um nó(key e value) no topo da lista
@@ -40,7 +40,7 @@ public class LRUcache {
         String evicted = null;
         if (map.containsKey(key)) {
             Node node = map.get(key);
-            node.value = value;
+            node.setValue(value);
             moveToFront(node);
         }
         else {
@@ -67,16 +67,16 @@ public class LRUcache {
     // limpar lista.
     public void clear(){
         map.clear();
-        head.next = tail;
-        tail.prev = head;
+        head.setNext(tail);
+        tail.setPrev(head);
     }
     // percorre a lista e retorna uma lista String com cada nó (value, key)
     public List<String[]> getState() {
         List<String[]> state = new ArrayList<>();
-        Node current = head.next;
+        Node current = head.getNext();
         while (current != tail) {
-            state.add(new String[]{current.key, current.value});
-            current = current.next;
+            state.add(new String[]{current.getKey(), current.getValue()});
+            current = current.getNext();
         }
         return state;
     }
@@ -90,15 +90,15 @@ public class LRUcache {
     }
 
     private void addToFront(Node node) {
-        node.prev = head;
-        node.next = head.next;
-        head.next.prev = node;
-        head.next = node;
+        node.setPrev(head);
+        node.setNext(head.getNext());
+        head.getNext().setPrev(node);
+        head.setNext(node);
     }
 
     private void removeNode(Node node){
-        node.prev.next = node.next;
-        node.next.prev = node.prev;
+        node.getPrev().setNext(node.getNext());
+        node.getNext().setPrev(node.getPrev());
     }
 
     private void moveToFront(Node node){
@@ -107,10 +107,10 @@ public class LRUcache {
     }
 
     private String evict(){
-        Node lru = tail.prev;
+        Node lru = tail.getPrev();
         removeNode(lru);
-        map.remove(lru.key);
-        return lru.key;
+        map.remove(lru.getKey());
+        return lru.getKey();
     }
 
 }
