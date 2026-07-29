@@ -3,6 +3,8 @@ package LRUcache.project.service;
 import LRUcache.project.core.LRUcache;
 import LRUcache.project.dto.CacheEntryDTO;
 import LRUcache.project.dto.CacheStateDTO;
+import LRUcache.project.exceptions.InvalidKeyException;
+import LRUcache.project.exceptions.InvalidValueException;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -24,7 +26,22 @@ public class CacheService {
         return buildState(operation, null);
     }
 
+    private Boolean keyValid(String key) {
+        return key.matches("[a-zA-Z]+");
+    }
+
+    private boolean valueValid(String value){
+        return value.matches("[0-9]+");
+    }
+
     public CacheStateDTO put(String key, String value){
+        System.out.println(key);
+        if(!keyValid(key)){
+        throw new InvalidKeyException();}
+
+        if(!valueValid(value)){
+            throw new InvalidValueException();}
+
         String evicted = cache.put(key, value);
         return buildState("PUT", evicted);
     }
