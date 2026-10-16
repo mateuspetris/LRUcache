@@ -1,4 +1,4 @@
-# LRU Cache — Visualizador
+# LRU Cache  Visualizador
 
 Projeto didático que implementa um **LRU Cache (Least Recently Used)** do zero, com visualização em tempo real das operações realizadas.
 
