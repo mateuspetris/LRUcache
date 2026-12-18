@@ -1,6 +1,7 @@
 package LRUcache.project.infra;
 
 import LRUcache.project.exceptions.InvalidKeyException;
+import LRUcache.project.exceptions.InvalidSessionException;
 import LRUcache.project.exceptions.InvalidValueException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -19,6 +20,12 @@ public class RestExceptionHandler extends ResponseEntityExceptionHandler {
 
     @ExceptionHandler(InvalidValueException.class)
     private ResponseEntity<RestErrorMessage> valueBadRequestHandler(InvalidValueException exception){
+        RestErrorMessage threatResponse = new RestErrorMessage(HttpStatus.BAD_REQUEST, exception.getMessage());
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(threatResponse);
+    }
+
+    @ExceptionHandler(InvalidSessionException.class)
+    private ResponseEntity<RestErrorMessage> sessionBadRequestHandler(InvalidSessionException exception){
         RestErrorMessage threatResponse = new RestErrorMessage(HttpStatus.BAD_REQUEST, exception.getMessage());
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(threatResponse);
     }
