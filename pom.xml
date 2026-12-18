@@ -58,6 +58,13 @@
 	</dependencies>
 
 	<build>
+		<sourceDirectory>lru-back/src/main/java</sourceDirectory>
+		<testSourceDirectory>lru-back/src/test/java</testSourceDirectory>
+		<resources>
+			<resource>
+				<directory>lru-back/src/main/resources</directory>
+			</resource>
+		</resources>
 		<plugins>
 			<plugin>
 				<groupId>org.apache.maven.plugins</groupId>

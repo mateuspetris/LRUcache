@@ -3,7 +3,7 @@ FROM maven:3.9-eclipse-temurin-17 AS build
 WORKDIR /app
 COPY pom.xml mvnw ./
 COPY .mvn .mvn
-COPY lru-back/src ./src
+COPY lru-back/src ./lru-back/src
 RUN mvn -f pom.xml clean package -DskipTests
 
 FROM eclipse-temurin:17-jre
