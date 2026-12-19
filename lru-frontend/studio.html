@@ -1,0 +1,18 @@
+<!doctype html>
+<!--
+  Studio (development only, not part of the build): renders the open hand on a
+  transparent background to generate the hero image (public/images/hero-hand-open.webp)
+  and its finger geometry (src/interface/heroHandFingers.json).
+  Usage: npm run dev, then open http://localhost:5173/studio.html. See src/studio/HeroStudio.tsx.
+-->
+<html lang="pt-BR" data-theme="graphite">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Estúdio · imagem do hero</title>
+    <style>html, body, #root { margin: 0; width: 100%; height: 100%; background: transparent; }</style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/studio/main.tsx"></script>
+  </body>
+</html>
