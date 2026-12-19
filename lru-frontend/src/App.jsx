@@ -1,48 +1,39 @@
-import { useState, useEffect } from 'react'
-import { getState } from './service/cacheApi'
-import ControlPanel from './components/ControlPanel'
-import CacheVisualizer from './components/CacheVisualizer'
-import HistoryLog from './components/HistoryLog'
+import { useEffect } from 'react'
+import { cacheCommands } from './store/cacheCommands.js'
+import { HeroSection } from './interface/sections/HeroSection'
+import { IntroSection } from './interface/sections/IntroSection'
+import { DemoSection } from './interface/sections/DemoSection'
+import { PlaygroundSection } from './interface/sections/PlaygroundSection'
+import { StructureSection } from './interface/sections/StructureSection'
+import { SectionNav } from './interface/SectionNav'
+import { Footer } from './interface/footer/Footer'
 
+/**
+ * Root of the single-page, free-scrolling editorial layout. Sections are
+ * independent of each other; the playground and the internal-structure diagram
+ * both read the same store, so they always show the visitor's session state.
+ */
 function App() {
-  const [cacheState, setCacheState] = useState(null)
-  const [history, setHistory] = useState([])
-
+  /**
+   * Fetch the visitor's current cache state once on mount, so the playground
+   * and the diagram start from what the backend already holds for this session.
+   */
   useEffect(() => {
-    getState().then(res => setCacheState(res.data))
+    cacheCommands.load()
   }, [])
 
-  const handleStateChange = (newState) => {
-    setCacheState(newState)
-
-    const entry = {
-      operation: newState.lastOperation,
-      detail: newState.lastEvicted
-          ? `evictado: ${newState.lastEvicted}`
-          : `tamanho: ${newState.size}/${newState.capacity}`,
-      type: newState.lastOperation === 'GET HIT' ? 'hit'
-          : newState.lastOperation === 'GET MISS' ? 'miss'
-              : newState.lastEvicted ? 'eviction'
-                  : 'default',
-      time: new Date().toLocaleTimeString()
-    }
-
-    setHistory(prev => [...prev, entry])
-  }
-
   return (
-      <div className="app">
-        <h1>LRU Cache — visualizador</h1>
-        <div className="layout">
-          <div className="left">
-            <ControlPanel onStateChange={handleStateChange} />
-            <CacheVisualizer state={cacheState} />
-          </div>
-          <div className="right">
-            <HistoryLog history={history} />
-          </div>
-        </div>
-      </div>
+    <>
+    <main>
+      <SectionNav />
+      <HeroSection />
+      <IntroSection />
+      <DemoSection />
+      <PlaygroundSection />
+      <StructureSection />
+    </main>
+    <Footer />
+    </>
   )
 }
 
